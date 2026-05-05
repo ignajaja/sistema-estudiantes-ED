@@ -7,19 +7,6 @@
 
 using namespace std;
 
-static TipoSolicitud pedirTipoSolicitud(){
-    int entradaTipo;
-    cout << "Tipo de solicitud\n 1. Reporte de error (alta prioridad)\n 2. Habilitación de recurso (alta prioridad)\n 3. Revisión de tarea\n 4. Consulta académica" << endl;
-    cin >> entradaTipo;
-    switch (entradaTipo)
-    {
-    case 1:{return TipoSolicitud::REPORTE_ERROR;}
-    case 2:{return TipoSolicitud::HABILITACION;}
-    case 3:{return TipoSolicitud::REVISION_TAREA;}
-    default:{return TipoSolicitud::CONSULTA_ACADEMICA;} // se hace default esta para que el switch no nos de errores, de igual manera la "consulta académica" es el tipo más común 
-    }
-}
-
 void mostrarMenuSoli(ColaSolicitudes& cola, ListaEstudiantes& lista){
     bool flag_entra = false;
     int entrada;
@@ -45,7 +32,8 @@ void mostrarMenuSoli(ColaSolicitudes& cola, ListaEstudiantes& lista){
             TipoSolicitud tipo = pedirTipoSolicitud();
             string desc;
             cout << "Descripción: ";
-            cin >> desc;
+            cin.ignore();
+            getline(cin, desc);
             cola.encolar(carProvisional, tipo, desc, obtenerTimestamp());
             cout << "Solicitud ingresada." << endl;
             break;
@@ -68,8 +56,7 @@ void mostrarMenuSoli(ColaSolicitudes& cola, ListaEstudiantes& lista){
         }
         case 5:{
             flag_entra = true;
-            cout << "Cantidad de solicitudes: ";
-            cola.cantidadPendientes();
+            cout << "Cantidad de solicitudes: " << cola.cantidadPendientes() << endl;
             break;
         }
         

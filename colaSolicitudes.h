@@ -5,14 +5,14 @@
 using namespace std;
 
 // hacemos los diferentes tipo de solicitud con diferentes tipos de prioridad
-enum class TipoSolicitud{
+static enum class TipoSolicitud{
     REPORTE_ERROR = 1,
     HABILITACION = 2,
     REVISION_TAREA = 3, 
     CONSULTA_ACADEMICA = 4
 };
 
-string TipoSolicitudAString(TipoSolicitud tipo);
+static string TipoSolicitudAString(TipoSolicitud tipo);
 int prioridadSolicitud(TipoSolicitud tipo);
 
 // hacemos la estructura de la solicitud
@@ -168,15 +168,15 @@ void ColaSolicitudes::mostrarTodas() const{
         cout<< "No hay solicitudes" << endl; // si esta vacía no hay solicitudes
         return;
     }
-    if(colaAlta.estaVacia() == false){
-        cout << "Alta prioridad" << endl; 
-        colaAlta.mostrar(); // muesta los datos de prioridad
-    } 
-    if (colaNormal.estaVacia() == false){
-        colaNormal.mostrar(); // muestra el resto
-    } else{
-        cout<< "Cola vacía" << endl;
-    }
+    if(colaAlta.estaVacia())
+    cout << "la cola de alta prioridad está vacía." << endl;
+    else
+    colaAlta.mostrar();
+    
+    if (colaNormal.estaVacia())
+    cout << "La cola está vacía" << endl;
+    else
+    colaNormal.mostrar(); // muestra el resto
 
 }
 

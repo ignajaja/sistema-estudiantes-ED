@@ -188,4 +188,4 @@ int abbEstudiantes::contarNodos(Nodoabb* nodo) const{
 }
 
 int abbEstudiantes::mostrarAltura() const {return altura(raiz);}
-int abbEstudiantes::mostrarCantidad() const{ return contarNodos(raiz);}
+int abbEstudiantes::mostrarCantidad() const{return contarNodos(raiz);}

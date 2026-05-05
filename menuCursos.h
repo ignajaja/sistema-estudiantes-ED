@@ -2,23 +2,9 @@
 #include <iostream>
 #include <string>
 #include "arbolCurso.h"
+#include "utiles.h"
 
 using namespace std;
-
-static TipoNodo pedirTipo(){
-    int tipo;
-    cout << "Ingrese el tipo de nodo que es" << endl;
-    cout << " 1. Unidad\n 2. Tema\n 3. Subtema\n 4. Recurso\n 5. Actividad" << endl;
-    cin >> tipo;
-    switch (tipo)
-    {
-    case 1:{return TipoNodo::UNIDAD;}
-    case 2:{return TipoNodo::TEMA;}
-    case 3:{return TipoNodo::SUBTEMA;}
-    case 4:{return TipoNodo::RECURSO;}
-    default:{return TipoNodo::ACTIVIDAD;}
-    }
-}
 
 void mostrarMenuCurs(ArbolCurso& arbol){
     bool flag_entra = false;
@@ -39,16 +25,18 @@ void mostrarMenuCurs(ArbolCurso& arbol){
             string nomCurso;
             string desCurso;
             cout << "Ingrese el nombre del curso: ";
-            cin >> nomCurso;
+            cin.ignore();
+            getline(cin, nomCurso);
             cout << "Ingrese una descripción del curso: ";
-            cin >> desCurso;
-            arbol->crearCurso(nomCurso, desCurso);
+            cin.ignore();
+            getline(cin, desCurso);
+            arbol.crearCurso(nomCurso, desCurso);
             cout << "Curso creado con éxito." << endl;
             break;
         }
         case 2:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
@@ -64,63 +52,71 @@ void mostrarMenuCurs(ArbolCurso& arbol){
 
             TipoNodo tipo = pedirTipo();
 
-            arbol->agregarHijo(padre, nombre, tipo, desc);
+            arbol.agregarHijo(padre, nombre, tipo, desc);
             cout << "Se ha agregado el nodo hijo." << endl;
             break;
         }
 
         case 3:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
             string nombre;
             cout << "Ingrese el nombre de el nodo a eliminar: ";
-            cin >> nombre;
-            if(!arbol->buscar(nombre)){
+            cin.ignore();
+            getline(cin, nombre);
+            if(!arbol.buscar(nombre)){
                 cout << "Nodo no encontrado." << endl;
                 break;
             }
-            arbol->eliminarHoja(nombre);
+            arbol.eliminarHoja(nombre);
             cout << "Nodo eliminado con éxito." << endl;
             break;
         }
 
         case 4:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
             cout << "Árbol completo." << endl;
-            arbol->mostrar();
+            arbol.mostrar();
             break;
         }
 
         case 5:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
             string nombre;
             cout << "Ingrese el nombre del nodo que quiera buscar: ";
-            cin >> nombre;
-            NodoCurso* nodo = arbol->buscar(nombre);
+            cin.ignore();
+            getline(cin, nombre);
+            NodoCurso* nodo = arbol.buscar(nombre);
+            if(!nodo){
+                cout << "No se ha encontrado el nombre." << endl;
+                break;
+            }
+            cout << "Nodo: " << nodo->nombre << ".  Descripción: " << nodo->descripcion << ". Tipo: " << nodo->tipo << endl;
             break;
         }
 
         case 6:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
             string nombre;
             cout << "Ingrese el nombre del nodo del que quiera conocer el nivel: ";
-            cin >> nombre;
-            int nivel = arbol->nivelNodo(nombre);
+            cin.ignore();
+            getline(cin, nombre);
+            int nivel = arbol.nivelNodo(nombre);
             if (nivel == -1){
                 cout << "Nodo no encontrado." << endl;
                 break;
@@ -131,14 +127,15 @@ void mostrarMenuCurs(ArbolCurso& arbol){
 
         case 7:{
             flag_entra = true;
-            if(arbol->estaVacio()){
+            if(arbol.estaVacio()){
                 cout << "El árbol está vacío." << endl;
                 break;
             }
             string nombre;
             cout << "Ingrese el nombre del nodo: ";
-            cin >> nombre;
-            int descendientes = arbol->descendientesNodo(nombre);
+            cin.ignore();
+            getline(cin, nombre);
+            int descendientes = arbol.descendientesNodo(nombre);
             if (descendientes < 0){
                 cout << "No se ha encontrado el nodo." << endl;
                 break;
@@ -149,14 +146,14 @@ void mostrarMenuCurs(ArbolCurso& arbol){
         
         case 8:{
             flag_entra = true;
-            cout << "Altura del árbol: " << arbol->altura() << endl;
+            cout << "Altura del árbol: " << arbol.altura() << endl;
             break;
         }
 
         case 9:{
             flag_entra = true;
             cout << "Todos los nodos hoja" << endl;
-            arbol->mostrarHojas();
+            arbol.mostrarHojas();
             break;
         }
 
@@ -164,13 +161,14 @@ void mostrarMenuCurs(ArbolCurso& arbol){
             flag_entra = true;
             string nombre;
             cout << "Ingrese el nombre del nodo: ";
-            cin >> nombre;
-            if (!arbol->buscar(nombre)){
+            cin.ignore();
+            getline(cin, nombre);
+            if (!arbol.buscar(nombre)){
                 cout << "No se ha encontrado el nodo." << endl;
                 break;
             }
             cout << "Ruta completa del árbol desde la raíz" << endl;
-            arbol->mostrarRuta(nombre);
+            arbol.mostrarRuta(nombre);
             break;
         }
         }

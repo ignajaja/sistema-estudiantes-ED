@@ -29,7 +29,9 @@ void mostrarMenuHist(PilaNavegacion& pila) {
             flag_entra = true;
             cout << "Registro de visista, ingrese sus datos" << endl;
             cout << "Carne: "; cin >> carne;
-            cout << "Nombre: "; cin >> nombre;
+            cout << "Nombre: ";
+            cin.ignore();
+            getline(cin, nombre);
             ent.carne = carne;
             ent.nombreNodo = nombre;
             ent.timestamp = obtenerTimestamp();
@@ -55,8 +57,8 @@ void mostrarMenuHist(PilaNavegacion& pila) {
         case 3:{
             flag_entra = true;
             if (pila.estaVacia() == false){
-                pila.pop();
                 cout << "Acción " << pila.peek().tipoAccion << " deshecha." << endl;
+                pila.pop();
             } else {
                 cout << "El historial está vacío." << endl;
             }
@@ -68,7 +70,8 @@ void mostrarMenuHist(PilaNavegacion& pila) {
             if(pila.estaVacia() == false){
                 pila.limpiar();
             } else {
-                cout << "El historial está vacío.";
+                cout << "El historial está vacío." << endl;
+                break;
             }
             cout << "Se ha limpiado el historial con éxito." << endl;
             break;

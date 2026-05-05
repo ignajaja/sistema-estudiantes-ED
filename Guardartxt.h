@@ -68,9 +68,11 @@ bool Guardar::cargarEstudiantes(ListaEstudiantes& lista, abbEstudiantes& abb, co
 
 // este uso de guardar y cargar es el que vamos a usar para todos las estructuras que vamos a guardar en archivos
 
+
+// error
 static void guardarNodo(ofstream& f, NodoCurso* nodo, int nivel){
     if(nodo == nullptr) return; // si el nodo no existe, retorna y no hace nada
-    f << nivel << " " << static_cast<int>(nodo->tipo) << " " << nodo->nombre << " " << nodo->descripcion << endl;
+    f << nivel << " " << static_cast<int>(nodo->tipo) << " " << nodo->nombre << " " << nodo->descripcion << "-" << endl;
     for(NodoCurso* h : nodo->hijos)
         guardarNodo(f, h, nivel+1);
 }
@@ -100,10 +102,10 @@ bool Guardar::cargarArbol(ArbolCurso& arbol, const string& archivo) {
         string nombre;
         string desc;
 
-        getline(ss,token, ' '); nivel = stoi(token);
-        getline(ss,token, ' '); tipoInt = stoi(token);
-        getline(ss,nombre,' ');
-        getline(ss,desc,' ');
+        getline(ss,token, '-'); nivel = stoi(token);
+        getline(ss,token, '-'); tipoInt = stoi(token);
+        getline(ss,nombre,'-');
+        getline(ss,desc,'-');
         
         TipoNodo tipo = static_cast<TipoNodo>(tipoInt);
 
@@ -188,7 +190,7 @@ bool Guardar::cargarSolicitudes(ColaSolicitudes& cola, const string& archivo){
         getline(ss,token,' '); id = stoi(token);
         getline(ss, token, ' '); carne = stoi(token);
         getline(ss,token, ' '); tipoInt = stoi(token);
-        getline(ss, descripcion);
+        getline(ss, descripcion, ' ');
         getline(ss, timestamp);
 
         cola.encolarDesdeArchivo(id, carne, static_cast<TipoSolicitud>(tipoInt), descripcion, timestamp);

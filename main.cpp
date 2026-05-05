@@ -11,7 +11,7 @@
 #include "menuSolicitudes.h"
 #include "menuGuardar.h"
 
-void mostrarMenuMain(){ // con el nombre de main para que se a de 4 letras y sea más lindo de leer
+int main(){ // con el nombre de main para que se a de 4 letras y sea más lindo de leer
 
     ListaEstudiantes lista;
     abbEstudiantes abb;
@@ -31,14 +31,37 @@ void mostrarMenuMain(){ // con el nombre de main para que se a de 4 letras y sea
 
         switch (entrada)
         {
-        case 1:{mostrarMenuEstu(lista, abb);break;}
-        case 2:{mostrarMenuCurs(arbol);break;}
-        case 3:{mostrarMenuSoli(cola, lista);break;}
-        case 4:{mostrarMenuHist(pila);break;}
-        case 5:{mostrarMenuAbb(abb, lista);break;}
-        case 6:{mostrarMenuSave(lista, abb, arbol, cola, pila);break;}
+        case 1:{
+            flag_entra = true;
+            mostrarMenuEstu(lista, abb);
+            break;}
+        case 2:{
+            flag_entra = true;
+            mostrarMenuCurs(arbol);
+            break;
+        }
+        case 3:{
+            flag_entra = true;
+            mostrarMenuSoli(cola, lista);
+            break;
+        }
+        case 4:{
+            flag_entra = true;
+            mostrarMenuHist(pila);
+            break;
+        }
+        case 5:{
+            flag_entra = true;
+            mostrarMenuAbb(abb, lista);
+            break;
+        }
+        case 6:{
+            flag_entra = true;
+            mostrarMenuSave(lista, abb, arbol, cola, pila);
+            break;
+        }
         }
     } while (flag_entra == true);
     
-
+    return 1;
 }

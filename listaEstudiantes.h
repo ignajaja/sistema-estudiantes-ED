@@ -53,7 +53,7 @@ static string minusculas(const string& s) {
 }
 
 //constructor
-ListaEstudiantes::ListaEstudiantes() : cabeza(nullptr), cola(nullptr), size(0) {}
+// ListaEstudiantes::ListaEstudiantes() : cabeza(nullptr), cola(nullptr), size(0) {}
 
 // destructor
 ListaEstudiantes::~ListaEstudiantes(){

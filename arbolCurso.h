@@ -15,7 +15,7 @@ enum class TipoNodo {
     ACTIVIDAD
 };
 
-string tipoNodoAString(TipoNodo t);
+static string tipoNodoAString(TipoNodo t);
 
 struct NodoCurso {
     string nombre;
@@ -134,7 +134,7 @@ NodoCurso* ArbolCurso::buscar(const string& nombre) const{
 void ArbolCurso::mostrarArbol(NodoCurso* nodo, int nivel) const{
     if(nodo == nullptr) return;
     string indent(nivel * 3, ' '); // muestra la identación con espacios, dependiendo el nivel
-    cout << indent << tipoNodoAString(nodo->tipo) << nodo->nombre;
+    cout << indent << tipoNodoAString(nodo->tipo) << ": " << nodo->nombre;
     if (!nodo->descripcion.empty()) cout << nodo->descripcion << endl; // si hay una descripción la muestra en pantalla
     for (NodoCurso* h : nodo->hijos) // se llama recursivamente para mostrar todos los nodos de todos los niveles
         mostrarArbol(h, nivel+1);

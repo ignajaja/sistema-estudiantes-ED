@@ -78,6 +78,7 @@ void PilaNavegacion::mostrarHistorial() const{
         cout 
             << " "
             << i++ 
+            // bug 3
             << actual->dato.timestamp
             << " " 
             << actual->dato.tipoAccion 

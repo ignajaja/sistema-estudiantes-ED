@@ -4,27 +4,9 @@
 #include "estudiante.h"
 #include "ABBEstudiantes.h"
 #include "listaEstudiantes.h"
+#include "utiles.h"
 
 using namespace std;
-
-static Estudiante pedirDatosEstudiante(int car = -1){
-    Estudiante est;
-    int carne;
-    string nombre;
-    string correo;
-    if (car == -1){
-        cout << "Ingrese su carné: "; cin >> carne;
-    } else {
-        carne = car;
-    }
-    est.setCarne(carne);
-    cout << "Ingrese su nombre: "; cin >> nombre;
-    est.setNombre(nombre);
-    cout << "Ingrese su correo: "; cin >> correo;
-    est.setCorreo(correo);
-
-    return est;
-}   
 
 void mostrarMenuAbb(abbEstudiantes& abb, ListaEstudiantes& lista){
     bool flag_entra = false;
@@ -50,9 +32,10 @@ void mostrarMenuAbb(abbEstudiantes& abb, ListaEstudiantes& lista){
         }
         case 2:{
             flag_entra = true;
+            int carProvisional;
             cout << "Ingrese el carné que quiere buscar: ";
-            cin >> entrada;
-            Nodoabb* nodoabb = abb.buscar(entrada);
+            cin >> carProvisional;
+            Nodoabb* nodoabb = abb.buscar(carProvisional);
             if(nodoabb){
                 nodoabb->dato.mostrar();
             } else {
@@ -101,6 +84,19 @@ void mostrarMenuAbb(abbEstudiantes& abb, ListaEstudiantes& lista){
             flag_entra = true;
             cout << "Cantidad de nodos en el árbol: " << abb.mostrarCantidad() << endl;
             break;
+        }
+        case 9:{
+            flag_entra = true;
+            int carProvisional;
+            cout << "Ingrese el carné del estudiante a eliminar: ";
+            cin >> carProvisional;
+            if(!abb.buscar(carProvisional)){
+                cout << "No se ha encontrado en el carné" << endl;
+                break;
+            }
+            abb.eliminar(carProvisional);
+            lista.eliminar(carProvisional);
+
         }
         }
     } while (flag_entra == true);

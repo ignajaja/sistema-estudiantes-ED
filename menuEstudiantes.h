@@ -3,28 +3,10 @@
 #include <string>
 #include "estudiante.h" 
 #include "listaEstudiantes.h"
-#include "ABBestudiantes.h"
+#include "ABBEstudiantes.h"
+#include "utiles.h"
 
 using namespace std;
-
-static Estudiante pedirDatosEstudiante(int car = -1){
-    Estudiante est;
-    int carne;
-    string nombre;
-    string correo;
-    if (car == -1){
-        cout << "Ingrese su carné: "; cin >> carne;
-    } else {
-        carne = car;
-    }
-    est.setCarne(carne);
-    cout << "Ingrese su nombre: "; cin >> nombre;
-    est.setNombre(nombre);
-    cout << "Ingrese su correo: "; cin >> correo;
-    est.setCorreo(correo);
-
-    return est;
-}   
 
 void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
     bool flag_entra = false;
@@ -62,9 +44,11 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
             } else{
                 cout << "Ingrese los nuevos datos del estudiante, el carné no va a cambiar." << endl;
                 Estudiante nEst = pedirDatosEstudiante(carProvisional);
-                lista.modificar(carProvisional, nEst);
+                // lista.modificar(carProvisional, nEst);
                 lista.eliminar(carProvisional);
                 lista.insertar(nEst);
+                abb.eliminar(carProvisional);
+                abb.insertar(nEst);
                 cout << "Estudiante modificado con éxito." << endl;
             }
             break;
@@ -107,7 +91,8 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
         case 6:{
             flag_entra = true;
             cout << "Ingrese el nombre del estudiante que quiera buscar: ";
-            cin >> varProvisional;
+            cin.ignore();
+            getline(cin, varProvisional);
             if(!lista.buscarPorNombre(varProvisional)){
                 cout << "No se ha encontrado el estudiante." << endl;
             } else {
@@ -120,7 +105,8 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
         case 7:{
             flag_entra = true;
             cout << "Ingrese el correo del estudiante que quiera buscar: ";
-            cin >> varProvisional;
+            cin.ignore();
+            getline(cin, varProvisional);
             if(!lista.buscarPorCorreo(varProvisional)){
                 cout << "No se ha encontrado el estudiante." << endl;
             } else {
