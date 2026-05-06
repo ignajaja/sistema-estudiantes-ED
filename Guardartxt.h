@@ -72,7 +72,7 @@ bool Guardar::cargarEstudiantes(ListaEstudiantes& lista, abbEstudiantes& abb, co
 // error
 static void guardarNodo(ofstream& f, NodoCurso* nodo, int nivel){
     if(nodo == nullptr) return; // si el nodo no existe, retorna y no hace nada
-    f << nivel << " " << static_cast<int>(nodo->tipo) << " " << nodo->nombre << " " << nodo->descripcion << "-" << endl;
+    f << nivel << "\t" << static_cast<int>(nodo->tipo) << "\t" << nodo->nombre << "\t" << nodo->descripcion << endl;
     for(NodoCurso* h : nodo->hijos)
         guardarNodo(f, h, nivel+1);
 }
@@ -102,10 +102,10 @@ bool Guardar::cargarArbol(ArbolCurso& arbol, const string& archivo) {
         string nombre;
         string desc;
 
-        getline(ss,token, '-'); nivel = stoi(token);
-        getline(ss,token, '-'); tipoInt = stoi(token);
-        getline(ss,nombre,'-');
-        getline(ss,desc,'-');
+        getline(ss,token, '\t'); nivel = stoi(token);
+        getline(ss,token, '\t'); tipoInt = stoi(token);
+        getline(ss,nombre,'\t');
+        getline(ss,desc,'\t');
         
         TipoNodo tipo = static_cast<TipoNodo>(tipoInt);
 
@@ -133,7 +133,7 @@ bool Guardar::guardarHistorial(const PilaNavegacion& pila, const string& archivo
 
     for (NodoPila* nodo = pila.getTope(); nodo; nodo = nodo->siguiente){
         const EntradaNavegacion& ent = nodo->dato;
-        f << ent.carne << " " << ent.nombreNodo << " " << ent.tipoAccion << " " << ent.timestamp << endl;
+        f << ent.carne << "\t" << ent.nombreNodo << "\t" << ent.tipoAccion << "\t" << ent.timestamp << endl;
     }
     f.close();
     return true;
@@ -150,10 +150,10 @@ bool Guardar::cargarHistorial(PilaNavegacion& pila, const string& archivo){
         istringstream ss(linea);
         string token;
         EntradaNavegacion ent;
-        getline(ss, token, ' '); ent.carne = stoi(token);
-        getline (ss, ent.nombreNodo, ' ');
-        getline(ss, ent.tipoAccion, ' ');
-        getline(ss, ent.timestamp, ' ');
+        getline(ss, token, '\t'); ent.carne = stoi(token);
+        getline (ss, ent.nombreNodo, '\t');
+        getline(ss, ent.tipoAccion, '\t');
+        getline(ss, ent.timestamp);
     entradas.push_back(ent);
     }
     f.close();
@@ -171,7 +171,6 @@ bool Guardar::guardarSolicitudes(const ColaSolicitudes& cola, const string& arch
     return true;
 }
 
-
 bool Guardar::cargarSolicitudes(ColaSolicitudes& cola, const string& archivo){
     ifstream f(archivo);
     if(!f.is_open()) return false;
@@ -187,10 +186,10 @@ bool Guardar::cargarSolicitudes(ColaSolicitudes& cola, const string& archivo){
         string descripcion;
         string timestamp;
 
-        getline(ss,token,' '); id = stoi(token);
-        getline(ss, token, ' '); carne = stoi(token);
-        getline(ss,token, ' '); tipoInt = stoi(token);
-        getline(ss, descripcion, ' ');
+        getline(ss, token, '\t'); id = stoi(token);
+        getline(ss, token, '\t'); carne = stoi(token);
+        getline(ss, token, '\t'); tipoInt = stoi(token);
+        getline(ss, descripcion, '\t');
         getline(ss, timestamp);
 
         cola.encolarDesdeArchivo(id, carne, static_cast<TipoSolicitud>(tipoInt), descripcion, timestamp);

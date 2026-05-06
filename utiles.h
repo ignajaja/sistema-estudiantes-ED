@@ -27,9 +27,12 @@ static Estudiante pedirDatosEstudiante(int car = -1){
         carne = car;
     }
     est.setCarne(carne);
-    cout << "Ingrese su nombre: "; cin >> nombre;
+    cout << "Ingrese su nombre: ";
+    cin.ignore();
+    getline(cin, nombre);
     est.setNombre(nombre);
-    cout << "Ingrese su correo: "; cin >> correo;
+    cout << "Ingrese su correo: ";
+    getline(cin, correo);
     est.setCorreo(correo);
 
     return est;

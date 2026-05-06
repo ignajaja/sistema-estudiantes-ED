@@ -18,7 +18,7 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
         flag_entra = false;
         cout << "Menú de estudiantes." << endl;
         cout << " 1. Registrar estudiante\n 2. Modificar estudiante\n 3. Eliminar estudiante\n 4. Mostrar todos los estudiantes\n 5. Buscar estudiante por carné\n 6. Buscar estudiante por nombre\n 7. Buscar estudiante por correo\n (Otro número) Volver." << endl;
-        cout << "Ingrese el número de la opción: ";
+        cout << " + Ingrese el número de la opción: ";
         cin >> entrada;
         
         switch (entrada)
@@ -28,59 +28,59 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
             Estudiante est = pedirDatosEstudiante();
             if(lista.insertar(est)){
                 abb.insertar(est);
-                cout << "Estudiante insertado en el sistema exitosamente." << endl;
+                cout << " - Estudiante insertado en el sistema exitosamente." << endl;
             } else {
-                cout << "No se puede repetir el carne de un estudiante" << endl;
+                cout << " ! No se puede repetir el carne de un estudiante" << endl;
             }
             break;
         }
 
         case 2:{
             flag_entra = true;
-            cout << "Ingrese el carné del estudiante que desea modificar: ";
+            cout << " + Ingrese el carné del estudiante que desea modificar: ";
             cin >> carProvisional;
             if(!lista.buscarPorCarne(carProvisional)){
-                cout << "No se ha encontrado el estudiante"<< endl;
+                cout << " ! No se ha encontrado el estudiante"<< endl;
             } else{
-                cout << "Ingrese los nuevos datos del estudiante, el carné no va a cambiar." << endl;
+                cout << " + Ingrese los nuevos datos del estudiante, el carné no va a cambiar." << endl;
                 Estudiante nEst = pedirDatosEstudiante(carProvisional);
                 // lista.modificar(carProvisional, nEst);
                 lista.eliminar(carProvisional);
                 lista.insertar(nEst);
                 abb.eliminar(carProvisional);
                 abb.insertar(nEst);
-                cout << "Estudiante modificado con éxito." << endl;
+                cout << " - Estudiante modificado con éxito." << endl;
             }
             break;
         }
 
         case 3:{
             flag_entra = true;
-            cout << "Ingrese el carné del estudiante que desea eliminar: ";
+            cout << " + Ingrese el carné del estudiante que desea eliminar: ";
             cin >> carProvisional;
             if(!lista.buscarPorCarne(carProvisional)){
-                cout << "No se ha encontrado el estudiante." << endl;
+                cout << " ! No se ha encontrado el estudiante." << endl;
             } else {
                 lista.eliminar(carProvisional);
                 abb.eliminar(carProvisional);
-                cout << "Estudiate eliminado con éxito." << endl;
+                cout << " - Estudiate eliminado con éxito." << endl;
             }
             break;
         }
 
         case 4:{
             flag_entra = true;
-            cout << "Lista de estudiantes completa: " << endl;
+            cout << " - Lista de estudiantes completa: " << endl;
             lista.mostrarTodos();
             break;
         }
 
         case 5:{
             flag_entra = true;
-            cout << "Ingrese el carne del estudiante que quiera buscar: ";
+            cout << "I + ngrese el carne del estudiante que quiera buscar: ";
             cin >> carProvisional;
             if(!lista.buscarPorCarne(carProvisional)){
-                cout << "No se ha encontrado el estudiante." << endl;
+                cout << " ! No se ha encontrado el estudiante." << endl;
             } else {
                 Nodoabb* nodoabb = abb.buscar(carProvisional);
                 nodoabb->dato.mostrar();
@@ -90,28 +90,28 @@ void mostrarMenuEstu(ListaEstudiantes& lista, abbEstudiantes& abb){
 
         case 6:{
             flag_entra = true;
-            cout << "Ingrese el nombre del estudiante que quiera buscar: ";
+            cout << " + Ingrese el nombre del estudiante que quiera buscar: ";
             cin.ignore();
             getline(cin, varProvisional);
-            if(!lista.buscarPorNombre(varProvisional)){
-                cout << "No se ha encontrado el estudiante." << endl;
+            NodoLista* nodoLista = lista.buscarPorNombre(varProvisional);
+            if(!nodoLista){
+                cout << " ! No se ha encontrado el estudiante." << endl;
             } else {
-                NodoLista* nodolista = lista.buscarPorNombre(varProvisional);
-                nodolista->dato.mostrar();
+                nodoLista->dato.mostrar();
             }
             break;
         }
 
         case 7:{
             flag_entra = true;
-            cout << "Ingrese el correo del estudiante que quiera buscar: ";
+            cout << " + Ingrese el correo del estudiante que quiera buscar: ";
             cin.ignore();
             getline(cin, varProvisional);
-            if(!lista.buscarPorCorreo(varProvisional)){
-                cout << "No se ha encontrado el estudiante." << endl;
+            NodoLista* nodoLista = lista.buscarPorCorreo(varProvisional);
+            if(!nodoLista){
+                cout << " ! No se ha encontrado el estudiante." << endl;
             } else {
-                NodoLista* nodolista = lista.buscarPorCorreo(varProvisional);
-                nodolista->dato.mostrar();
+                nodoLista->dato.mostrar();
             }
             break;
         }

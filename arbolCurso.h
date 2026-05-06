@@ -110,6 +110,7 @@ bool ArbolCurso::eliminarHoja(const string& nombre) {
     for (auto it = hermanos.begin(); it != hermanos.end(); ++it){ // hacemos un it, esto es estándar aprendido de internet para hacer for
         if( *it == nodo) { // si es un nodo
             hermanos.erase(it); // lo elimina de entre los hermanos
+            nodo->hijos.clear(); // se hace un clear de los hijos porque hay situaciones en las que el vector hijos no se limpiaba
             delete nodo; // elimina el nodo en sí
             return true;
         }
@@ -135,7 +136,8 @@ void ArbolCurso::mostrarArbol(NodoCurso* nodo, int nivel) const{
     if(nodo == nullptr) return;
     string indent(nivel * 3, ' '); // muestra la identación con espacios, dependiendo el nivel
     cout << indent << tipoNodoAString(nodo->tipo) << ": " << nodo->nombre;
-    if (!nodo->descripcion.empty()) cout << nodo->descripcion << endl; // si hay una descripción la muestra en pantalla
+    if (!nodo->descripcion.empty()) cout << ". Descripción: " << nodo->descripcion;
+    cout << endl; // si hay una descripción la muestra en pantalla
     for (NodoCurso* h : nodo->hijos) // se llama recursivamente para mostrar todos los nodos de todos los niveles
         mostrarArbol(h, nivel+1);
 }

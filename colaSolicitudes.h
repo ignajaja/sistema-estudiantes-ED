@@ -5,14 +5,14 @@
 using namespace std;
 
 // hacemos los diferentes tipo de solicitud con diferentes tipos de prioridad
-static enum class TipoSolicitud{
+enum class TipoSolicitud{
     REPORTE_ERROR = 1,
     HABILITACION = 2,
     REVISION_TAREA = 3, 
     CONSULTA_ACADEMICA = 4
 };
 
-static string TipoSolicitudAString(TipoSolicitud tipo);
+inline string TipoSolicitudAString(TipoSolicitud tipo);
 int prioridadSolicitud(TipoSolicitud tipo);
 
 // hacemos la estructura de la solicitud
@@ -90,7 +90,7 @@ int prioridadSolicitud(TipoSolicitud tipo) {
 
 // mostramos la solicitud completa con la info del estudiante
 void Solicitud::mostrar() const{
-    cout << id << " " << carneEst << " " << TipoSolicitudAString(tipo) << " " << timestamp << " " << descripcion << endl;
+    cout << id << " " << carneEst << " " << TipoSolicitudAString(tipo) << " " << " " << descripcion << endl;
 }
 
 void ColaSolicitudes::SubCola::encolar(const Solicitud& solic) {
@@ -193,7 +193,7 @@ void ColaSolicitudes::exportarArchivo(ostream& f) const{
     auto escribir = [&] (const SubCola& sc){ 
         for (NodoCola* nodo = sc.primero; nodo; nodo = nodo->siguiente){
             const Solicitud& solic = nodo->dato; // inicializamos la solicitud con el dato del nodo que tenemos
-            f <<solic.id << " " << solic.carneEst << " " << static_cast<int>(solic.tipo) << " " << solic.descripcion << " " << solic.timestamp << endl; // se escribe todo en f
+            f <<solic.id << "\t" << solic.carneEst << "\t" << static_cast<int>(solic.tipo) << "\t" << solic.descripcion << "\t" << solic.timestamp << endl; // se escribe todo en f
         }
     };
     escribir(colaAlta); // escribimos ambas colas

@@ -20,16 +20,17 @@ void mostrarMenuHist(PilaNavegacion& pila) {
         EntradaNavegacion ent;
         cout << "Menu de navegación." << endl;
         cout << " 1. Registrar visita\n 2. Mostrar historial\n 3. Retroceder al anterior (Deshace última acción)\n 4. Limpiar historial\n 5. Ver el tope del historial.\n (Otro número) Volver" << endl;
-        cout << "Ingrese el número de la opción: ";
+        cout << " + Ingrese el número de la opción: ";
         cin >> entrada;
         switch (entrada)
         {
         case 1:{
             // registrar visita, hacemos un push para ingresar en la pila
             flag_entra = true;
-            cout << "Registro de visista, ingrese sus datos" << endl;
-            cout << "Carne: "; cin >> carne;
-            cout << "Nombre: ";
+            cout << " - Registro de visista, ingrese sus datos" << endl;
+            cout << " + Carne: ";
+            cin >> carne;
+            cout << " + Nombre: ";
             cin.ignore();
             getline(cin, nombre);
             ent.carne = carne;
@@ -38,7 +39,7 @@ void mostrarMenuHist(PilaNavegacion& pila) {
             ent.tipoAccion = "Visita";
 
             pila.push(ent);
-            cout << "Visita regirstrada." << endl;
+            cout << " - Visita registrada." << endl;
 
             break;
         }
@@ -46,10 +47,10 @@ void mostrarMenuHist(PilaNavegacion& pila) {
         case 2:{
             flag_entra = true;
             if(pila.estaVacia() == false){
-                cout << "Historial de Navegación: " << endl;
+                cout << " - Historial de Navegación: " << endl;
                 pila.mostrarHistorial();
             } else {
-                cout << "El historial está vacío." << endl;
+                cout << " ! El historial está vacío." << endl;
             }
             break;
         }
@@ -57,10 +58,10 @@ void mostrarMenuHist(PilaNavegacion& pila) {
         case 3:{
             flag_entra = true;
             if (pila.estaVacia() == false){
-                cout << "Acción " << pila.peek().tipoAccion << " deshecha." << endl;
+                cout << " - Acción " << pila.peek().tipoAccion << " deshecha." << endl;
                 pila.pop();
             } else {
-                cout << "El historial está vacío." << endl;
+                cout << " ! El historial está vacío." << endl;
             }
             break;
         }
@@ -69,11 +70,10 @@ void mostrarMenuHist(PilaNavegacion& pila) {
             flag_entra = true;
             if(pila.estaVacia() == false){
                 pila.limpiar();
+                cout << " - Se ha limpiado el historial con éxito." << endl;
             } else {
-                cout << "El historial está vacío." << endl;
-                break;
+                cout << " ! El historial está vacío." << endl;
             }
-            cout << "Se ha limpiado el historial con éxito." << endl;
             break;
         }
 
@@ -81,9 +81,9 @@ void mostrarMenuHist(PilaNavegacion& pila) {
             flag_entra = true;
             if(pila.estaVacia() == false){
                 const EntradaNavegacion& t = pila.peek();
-                cout << "Topa de la pila: " << t.nombreNodo << ", " << t.tipoAccion << ", (" << t.timestamp << ")." << endl;
+                cout << " - Topa de la pila: " << t.nombreNodo << ", " << t.tipoAccion << ", (" << t.timestamp << ")." << endl;
             } else {
-                cout << "El historial está vacío." << endl;
+                cout << " ! El historial está vacío." << endl;
             }
             break;
         }
