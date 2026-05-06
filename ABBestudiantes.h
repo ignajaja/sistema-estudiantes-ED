@@ -7,14 +7,22 @@ struct Nodoabb{
     Estudiante dato;
     Nodoabb* izq;
     Nodoabb* der;
+    int altura;
 
-    explicit Nodoabb(const Estudiante& e) : dato(e), izq(nullptr), der(nullptr){}
+    explicit Nodoabb(const Estudiante& e) : dato(e), izq(nullptr), der(nullptr), altura(1){}
 };
 
 
 class abbEstudiantes{
     private:
         Nodoabb* raiz;
+
+        int alturaNodo(Nodoabb* nodo) const;
+        void actualizarAltura(Nodoabb* nodo);
+        int factorBalance(Nodoabb* nodo) const;
+        Nodoabb* rotarDerecha(Nodoabb* y);
+        Nodoabb* rotarIzquierda(Nodoabb* x);
+        Nodoabb* balancear(Nodoabb* nodo);
 
         Nodoabb* insertar(Nodoabb* nodo, const Estudiante& e);
         Nodoabb* eliminar(Nodoabb* nodo, int carne);
@@ -47,7 +55,7 @@ class abbEstudiantes{
 
 // constructor
 abbEstudiantes::abbEstudiantes() : raiz(nullptr) {}
-abbEstudiantes::~abbEstudiantes() {destruir(raiz);}
+abbEstudiantes::~abbEstudiantes() {(raiz);}
 
 // funciones
 void abbEstudiantes::destruir(Nodoabb* nodo){
@@ -55,6 +63,84 @@ void abbEstudiantes::destruir(Nodoabb* nodo){
     destruir(nodo->izq);
     destruir(nodo->der);
     delete nodo;
+}
+
+
+//balanceos
+
+// devuelve la altura guardada en el nodo, o 0 si el puntero es null
+int abbEstudiantes::alturaNodo(Nodoabb* nodo) const {
+    return nodo ? nodo->altura : 0;
+}
+ 
+// recalcula y actualiza la altura de un nodo a partir de sus hijos
+void abbEstudiantes::actualizarAltura(Nodoabb* nodo) {
+    if (nodo == nullptr) return;
+    int hi = alturaNodo(nodo->izq);
+    int hd = alturaNodo(nodo->der);
+    nodo->altura = 1 + (hi > hd ? hi : hd);
+}
+
+int abbEstudiantes::factorBalance(Nodoabb* nodo) const {
+    return nodo ? alturaNodo(nodo->izq) - alturaNodo(nodo->der) : 0;
+}
+
+Nodoabb* abbEstudiantes::rotarIzquierda(Nodoabb* x) {
+    Nodoabb* y  = x->der;
+    Nodoabb* T2 = y->izq;
+ 
+    y->izq = x;   // x baja, y sube
+    x->der = T2;  // T2 pasa a ser hijo derecho de x
+ 
+    actualizarAltura(x);
+    actualizarAltura(y);
+ 
+    return y; // y es la nueva raiz de este subarbol
+}
+
+Nodoabb* abbEstudiantes::rotarDerecha(Nodoabb* y) {
+    Nodoabb* x  = y->izq;
+    Nodoabb* T2 = x->der;
+ 
+    x->der = y;   // y baja, x sube
+    y->izq = T2;  // T2 pasa a ser hijo izquierdo de y
+ 
+    // alturas deben actualizarse de abajo hacia arriba: primero y, luego x
+    actualizarAltura(y);
+    actualizarAltura(x);
+ 
+    return x; // x es la nueva raiz de este subarbol
+}
+
+Nodoabb* abbEstudiantes::balancear(Nodoabb* nodo){
+    actualizarAltura(nodo);
+    int fb = factorBalance(nodo);
+ 
+    // caso izquierda-izquierda: nodo cargado a la izq y su hijo izq tambien
+    // -> rotacion simple a la derecha
+    if (fb > 1 && factorBalance(nodo->izq) >= 0)
+        return rotarDerecha(nodo);
+ 
+    // caso izquierda-derecha: nodo cargado a la izq pero su hijo izq esta cargado a la der
+    // -> primero rotar hijo izq a la izquierda, luego rotar nodo a la derecha
+    if (fb > 1 && factorBalance(nodo->izq) < 0) {
+        nodo->izq = rotarIzquierda(nodo->izq);
+        return rotarDerecha(nodo);
+    }
+ 
+    // caso derecha-derecha: nodo cargado a la der y su hijo der tambien
+    // -> rotacion simple a la izquierda
+    if (fb < -1 && factorBalance(nodo->der) <= 0)
+        return rotarIzquierda(nodo);
+ 
+    // caso derecha-izquierda: nodo cargado a la der pero su hijo der esta cargado a la izq
+    // -> primero rotar hijo der a la derecha, luego rotar nodo a la izquierda
+    if (fb < -1 && factorBalance(nodo->der) > 0) {
+        nodo->der = rotarDerecha(nodo->der);
+        return rotarIzquierda(nodo);
+    }
+ 
+    return nodo; // el nodo ya esta balanceado, no se hace nada
 }
 
 Nodoabb* abbEstudiantes::insertar(Nodoabb* nodo, const Estudiante& e){
@@ -65,7 +151,7 @@ Nodoabb* abbEstudiantes::insertar(Nodoabb* nodo, const Estudiante& e){
     } else if ((e.getCarne() > nodo->dato.getCarne())) { // caso que sea mayor que la derecha, esta condición junto con la anterior hace que si es igual no se hace nada
         nodo->der = insertar(nodo->der, e); // se asigna a la derecha
     }
-    return nodo; // retorno para que se vaya asignando en el árbol
+    return balancear(nodo); // retorno para que se vaya asignando en el árbol
 }
 
 // función para insertar
@@ -110,7 +196,7 @@ Nodoabb* abbEstudiantes::eliminar(Nodoabb* nodo, int carne) {
             nodo->der = eliminar(nodo->der, sucesor->dato.getCarne()); // se elimina el nodo
         }
     }
-    return nodo; 
+    return balancear(nodo); 
 }
 
 // con esta función eliminamos el nodo
@@ -175,10 +261,7 @@ void abbEstudiantes::mostrarMaximo() const{
 
 int abbEstudiantes::altura(Nodoabb* nodo) const {
     // se busca el nodo y se cuenta la altura del árbol derecho e izquierdo, se retorna el mayor número más 1, ya que el index inicia en 0 pero la altura debe ser mínimo 1
-    if (nodo == nullptr) return 0;
-    int alturaIzq = altura(nodo->izq);
-    int alturaDer = altura(nodo->der);
-    return 1 + (alturaIzq > alturaDer ? alturaIzq : alturaDer);
+    return alturaNodo(nodo);
 
 }
 int abbEstudiantes::contarNodos(Nodoabb* nodo) const{
